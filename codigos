@@ -1,0 +1,36 @@
+CODIGO PARA EL MOVIMIENTO DEL JUGADOR:
+class_name Personaje
+extends CharacterBody2D
+
+@export var gravity = 100
+@export var jump_speed = 100
+@export var speed = 100
+@export var sprite:Sprite2D
+
+func _physics_process(delta):
+	#horizontal
+	var direction = Input.get_axis("izquierda" , "derecha")
+	velocity.x = speed*direction
+	
+	#gravedad
+	if not is_on_floor():
+		velocity.y = velocity.y + gravity * delta
+	#saltar
+		
+	var jump_pressed = Input.is_action_just_pressed("saltar")
+	if jump_pressed:
+		velocity.y = velocity.y - jump_speed
+	move_and_slide()
+CODIGO PARA LAS PREGUNTAS:
+extends Area2D
+@onready var icono_sprite = $Sprite2D
+# Estas variables aparecerán en el Inspector de CADA Area2D
+@export var pregunta_texto: String = "¿Pregunta?"
+@export var opcion_a: String = "Opción A"
+@export var opcion_b: String = "Opción B"
+@export var opcion_c: String = "Opción C"
+
+func _on_body_entered(body):
+	if body.name == "teslla":
+		# Busca el CanvasLayer que está DENTRO de esta Area2D
+		$CanvasLayer.preparar_interfaz(pregunta_texto, opcion_a, opcion_b, opcion_c)
